@@ -1,0 +1,172 @@
+@import '@fontsource/geist-sans/400.css';
+@import '@fontsource/geist-sans/500.css';
+@import '@fontsource/geist-sans/600.css';
+@import '@fontsource/geist-sans/700.css';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
+
+/* 
+ * Impeccable & Emil Kowalski Design System Overrides
+ * Aesthetic: Cold Luxury & Premium B2B
+ */
+
+:root {
+  /* Cold Luxury Palette overriding Bootstrap */
+  --bs-primary: #0ea5e9;
+  --bs-primary-rgb: 14, 165, 233;
+  
+  --bs-success: #10b981;
+  --bs-warning: #f59e0b;
+  --bs-danger: #ef4444;
+  
+  --bs-dark: #0f172a;
+  --bs-light: #f8fafc;
+  --bs-body-bg: #f4f4f5;
+  --bs-body-color: #18181b;
+  
+  --bs-font-sans-serif: 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --bs-font-monospace: 'Geist Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  /* Emil Kowalski Animation Tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  
+  /* Form & Card Refinements */
+  --bs-border-color: #e4e4e7;
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1rem;
+  --bs-border-radius-sm: 0.5rem;
+  
+  --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  font-family: var(--bs-font-sans-serif);
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+  font-family: var(--bs-font-sans-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1, .display-1, .display-2, .display-3, .display-4 {
+  letter-spacing: -0.03em;
+}
+
+/* Button & Interactive Physics (Emil Kowalski) */
+.btn, .card.interactive {
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), filter 200ms ease, opacity 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover, .card.interactive:hover {
+    transform: scale(1.02);
+  }
+}
+
+.btn:active, .card.interactive:active {
+  transform: scale(0.97) !important;
+  filter: blur(1px);
+}
+
+/* Cards & Layout */
+.card {
+  border: 1px solid rgba(228, 228, 231, 0.6);
+  box-shadow: var(--shadow-subtle);
+  background-color: #ffffff;
+  border-radius: var(--bs-border-radius-lg);
+}
+
+.hover-shadow {
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-shadow:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover) !important;
+  }
+}
+
+/* Form Inputs */
+.form-control, .form-select {
+  border-radius: var(--bs-border-radius-sm);
+  border: 1px solid #d4d4d8;
+  padding: 0.75rem 1rem;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+/* Badges */
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+  border-radius: 9999px;
+}
+
+/* Utilities */
+.text-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fs-xs { font-size: 0.75rem; }
+.btn-xs { padding: 0.15rem 0.4rem; font-size: 0.75rem; }
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Bento Grid Classes for Home page */
+.bento-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(228, 228, 231, 0.8);
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.bento-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Print Styles */
+@media print {
+  body * { visibility: hidden; }
+  .d-print-none, nav, footer, .modal-header, .modal-footer, .receipt-modal-backdrop { display: none !important; }
+  .printable-receipt-container, .printable-receipt-container * { visibility: visible !important; }
+  .printable-receipt-container { position: absolute; left: 0; top: 0; width: 100% !important; margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
+  .receipt-paper { border: none !important; box-shadow: none !important; width: 100% !important; padding: 20px !important; }
+}
